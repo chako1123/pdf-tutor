@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="家庭教師向けPDF教材配布プラットフォーム">
+  <title>PDF教材配布 | 家庭教師ポータル</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========= ログイン画面 ========= -->
+  <section id="login-view" class="view active">
+    <div class="login-container">
+      <div class="login-header">
+        <h1>PDF教材配布</h1>
+        <p>家庭教師ポータル</p>
+      </div>
+
+      <div class="card login-card">
+        <div class="role-tabs">
+          <button id="tab-teacher" class="role-tab active" data-role="teacher">教師</button>
+          <button id="tab-student" class="role-tab" data-role="student">生徒</button>
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-password">パスワード</label>
+            <input type="password" id="login-password" placeholder="パスワードを入力" required autocomplete="current-password">
+          </div>
+          <div id="login-error" class="error-msg hidden"></div>
+          <button type="submit" id="login-btn" class="btn btn-black btn-full">ログイン</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= 教師ダッシュボード ========= -->
+  <section id="teacher-view" class="view">
+    <header class="app-header">
+      <h2>教師ダッシュボード</h2>
+      <button id="logout-teacher" class="btn btn-outline-sm">ログアウト</button>
+    </header>
+
+    <main class="main-content">
+      <!-- アップロードエリア -->
+      <div class="card">
+        <h3 class="card-title">PDFをアップロード</h3>
+
+        <div id="drop-zone" class="drop-zone">
+          <p class="drop-text">PDFファイルをドラッグ＆ドロップ</p>
+          <p class="drop-or">または</p>
+          <label for="file-input" class="btn btn-outline">ファイルを選択</label>
+          <input type="file" id="file-input" accept=".pdf" hidden>
+          <p class="drop-hint">最大50MB</p>
+        </div>
+
+        <!-- アップロード中 -->
+        <div id="upload-progress" class="upload-progress hidden">
+          <div class="progress-row">
+            <span id="upload-filename"></span>
+            <span id="upload-percent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="upload-bar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- メタ情報入力 -->
+        <div id="upload-meta" class="upload-meta hidden">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pdf-grade">学年</label>
+              <select id="pdf-grade">
+                <option value="中1">中1</option>
+                <option value="中2">中2</option>
+                <option value="中3">中3</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pdf-subject">教科</label>
+              <select id="pdf-subject">
+                <option value="数学">数学</option>
+                <option value="英語">英語</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="pdf-title">タイトル</label>
+            <input type="text" id="pdf-title" placeholder="教材のタイトル">
+          </div>
+          <div class="form-group">
+            <label for="pdf-desc">説明（任意）</label>
+            <textarea id="pdf-desc" rows="2" placeholder="教材の説明"></textarea>
+          </div>
+          <div class="btn-row">
+            <button id="upload-cancel" class="btn btn-outline">キャンセル</button>
+            <button id="upload-submit" class="btn btn-black">アップロード</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- フィルター -->
+      <div class="filter-bar">
+        <h3>配布中の教材</h3>
+        <div class="filter-controls">
+          <select id="filter-grade-teacher">
+            <option value="">全学年</option>
+            <option value="中1">中1</option>
+            <option value="中2">中2</option>
+            <option value="中3">中3</option>
+          </select>
+          <select id="filter-subject-teacher">
+            <option value="">全教科</option>
+            <option value="数学">数学</option>
+            <option value="英語">英語</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- PDF一覧 -->
+      <div id="pdf-list-teacher" class="pdf-list"></div>
+      <div id="empty-teacher" class="empty-state hidden">
+        <p>教材がありません</p>
+      </div>
+    </main>
+  </section>
+
+  <!-- ========= 生徒ダッシュボード ========= -->
+  <section id="student-view" class="view">
+    <header class="app-header">
+      <h2>教材ライブラリ</h2>
+      <button id="logout-student" class="btn btn-outline-sm">ログアウト</button>
+    </header>
+
+    <main class="main-content">
+      <!-- フィルター -->
+      <div class="filter-bar">
+        <h3>配布教材</h3>
+        <div class="filter-controls">
+          <select id="filter-grade-student">
+            <option value="">全学年</option>
+            <option value="中1">中1</option>
+            <option value="中2">中2</option>
+            <option value="中3">中3</option>
+          </select>
+          <select id="filter-subject-student">
+            <option value="">全教科</option>
+            <option value="数学">数学</option>
+            <option value="英語">英語</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- PDF一覧 -->
+      <div id="pdf-list-student" class="pdf-list"></div>
+      <div id="empty-student" class="empty-state hidden">
+        <p>教材がありません</p>
+      </div>
+    </main>
+  </section>
+
+  <!-- ========= 編集モーダル ========= -->
+  <div id="edit-modal" class="modal-overlay hidden">
+    <div class="modal card">
+      <div class="modal-header">
+        <h3>教材情報を編集</h3>
+        <button id="modal-close" class="btn-close" aria-label="閉じる">&times;</button>
+      </div>
+      <form id="edit-form">
+        <input type="hidden" id="edit-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-grade">学年</label>
+            <select id="edit-grade">
+              <option value="中1">中1</option>
+              <option value="中2">中2</option>
+              <option value="中3">中3</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-subject">教科</label>
+            <select id="edit-subject">
+              <option value="数学">数学</option>
+              <option value="英語">英語</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="edit-title">タイトル</label>
+          <input type="text" id="edit-title" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-desc">説明</label>
+          <textarea id="edit-desc" rows="3"></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="modal-cancel" class="btn btn-outline">キャンセル</button>
+          <button type="submit" class="btn btn-black">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========= 削除確認モーダル ========= -->
+  <div id="delete-modal" class="modal-overlay hidden">
+    <div class="modal card">
+      <div class="modal-header">
+        <h3>教材を削除</h3>
+        <button id="delete-modal-close" class="btn-close" aria-label="閉じる">&times;</button>
+      </div>
+      <p class="confirm-text">「<span id="delete-title"></span>」を削除しますか？</p>
+      <div class="btn-row">
+        <button id="delete-cancel" class="btn btn-outline">キャンセル</button>
+        <button id="delete-confirm" class="btn btn-danger">削除する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========= トースト ========= -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
